@@ -6,6 +6,7 @@ import Breadcrumbs from '../components/Breadcrumbs';
 import WorkoutTypeHero from '../components/WorkoutTypeHero';
 import SampleWorkout from '../components/SampleWorkout';
 import WorkoutGenerator, { type WorkoutGeneratorHandle, type WorkoutGeneratorPreferences } from '../components/WorkoutGenerator';
+import WorkoutDisplay from '../components/WorkoutDisplay';
 import GenerationLoadingModal from '../components/GenerationLoadingModal';
 import WorkoutTypeFAQ from '../components/WorkoutTypeFAQ';
 import EquipmentRecommendations from '../components/EquipmentRecommendations';
@@ -267,8 +268,6 @@ export default function WorkoutTypePage() {
                 onGenerate={handleGenerateWorkout}
                 loading={loading}
                 error={error}
-                workout={workout}
-                lastPreferences={lastPreferences}
                 disabled={!canGenerate || checkingAccess}
                 initialDefaults={initialDefaults}
                 onPreferencesChange={setLatestPreferences}
@@ -277,6 +276,11 @@ export default function WorkoutTypePage() {
 
             <WorkoutTypeFAQ items={faqToShow} title={safeT(t, 'pages.workoutPlan.sectionFaq')} />
           </div>
+          {workout && (
+            <div className="generated-workout-shell">
+              <WorkoutDisplay workout={workout} preferences={lastPreferences ?? undefined} />
+            </div>
+          )}
         </div>
         <GeneratorStickyBar
           visible={isFormVisible}

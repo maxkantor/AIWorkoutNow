@@ -1,17 +1,24 @@
 /**
  * Deterministic recommendation engine for post-workout affiliate products.
- * Chooses up to 3 products based on workout form inputs.
+ * Suggests at most three items that match the workout's equipment.
+ * Links are Amazon searches. Search text is never stored as an ASIN.
  */
 
 import { buildAmazonSearchUrl } from '../../utils/amazonAffiliate';
 
+export type AffiliateRelevance = 'required' | 'optional';
+
 export interface AffiliateProduct {
-  title: string;
-  description: string;
-  why: string;
+  id: string;
+  titleKey: string;
+  descriptionKey: string;
+  whyKey: string;
   searchQuery: string;
   category: string;
+  image: string;
+  relevance: AffiliateRelevance;
   affiliateUrl: string;
+  linkType: 'search';
 }
 
 export interface WorkoutInputs {
@@ -23,154 +30,126 @@ export interface WorkoutInputs {
   goals: string[];
 }
 
-// Product catalog with search queries and metadata
-const PRODUCT_CATALOG: Record<string, Omit<AffiliateProduct, 'affiliateUrl'>> = {
-  'resistance-bands': {
-    title: 'Resistance Bands Set',
-    description: 'Versatile bands for strength training, physical therapy, and rehab. Add resistance to bodyweight exercises or use for stretching.',
-    why: 'Perfect for minimal equipment workouts and scalable resistance.',
-    searchQuery: 'Resistance Bands Set',
-    category: 'equipment',
-  },
-  'yoga-mat': {
-    title: 'Non-Slip Yoga Mat',
-    description: 'Thick, cushioned mat with excellent grip for yoga, floor exercises, and stretching. Eco-friendly materials, easy to clean.',
-    why: 'Essential for floor work, stretching, and injury prevention.',
-    searchQuery: 'Non-Slip Yoga Mat',
-    category: 'equipment',
-  },
-  'foam-roller': {
-    title: 'Foam Roller',
-    description: 'Self-myofascial release tool for recovery, flexibility, and muscle soreness. Durable construction, multiple densities available.',
-    why: 'Speeds recovery and reduces muscle tension after workouts.',
-    searchQuery: 'Foam Roller',
-    category: 'recovery',
-  },
-  'adjustable-dumbbells': {
-    title: 'Adjustable Dumbbells Set',
-    description: 'Space-saving set that replaces multiple pairs. Adjust weight quickly for different exercises and fitness levels.',
-    why: 'Maximizes home gym versatility with minimal footprint.',
-    searchQuery: 'Adjustable Dumbbells Set',
-    category: 'equipment',
-  },
-  'lifting-gloves': {
-    title: 'Lifting Gloves & Grips',
-    description: 'Protect hands from calluses and improve grip during heavy lifts. Breathable, padded palms for comfort.',
-    why: 'Better grip and hand protection for dumbbell and barbell work.',
-    searchQuery: 'Lifting Gloves Grips',
-    category: 'equipment',
-  },
-  'protein-shaker': {
-    title: 'Protein Shaker Bottle',
-    description: 'BPA-free shaker with mixing ball for smooth protein drinks. Leak-proof, dishwasher safe, ideal for post-workout nutrition.',
-    why: 'Convenient post-workout nutrition on the go.',
-    searchQuery: 'Protein Shaker Bottle',
-    category: 'nutrition',
-  },
-  'electrolyte-powder': {
-    title: 'Electrolyte Powder',
-    description: 'Replenish sodium, potassium, and magnesium lost during sweat. Low-sugar formulas for cardio and endurance workouts.',
-    why: 'Hydration and electrolyte balance for longer or intense sessions.',
-    searchQuery: 'Electrolyte Powder',
-    category: 'nutrition',
-  },
-  'running-shoes': {
-    title: 'Running Shoes',
-    description: 'Lightweight, cushioned shoes for running and cardio. Supportive fit for various foot types and surfaces.',
-    why: 'Proper footwear reduces injury risk and improves performance.',
-    searchQuery: 'Running Shoes',
-    category: 'equipment',
-  },
-  'whey-protein': {
-    title: 'Whey Protein Powder',
-    description: 'High-quality protein to support muscle repair and growth. Mixes easily, available in various flavors.',
-    why: 'Supports muscle recovery and growth after strength training.',
-    searchQuery: 'Whey Protein Powder',
-    category: 'nutrition',
-  },
-  'knee-sleeves': {
-    title: 'Knee Sleeves',
-    description: 'Compression sleeves for knee support and warmth. Help reduce pain and improve stability during squats and lower-body work.',
-    why: 'Extra support and stability for knee-sensitive movements.',
-    searchQuery: 'Knee Sleeves',
-    category: 'equipment',
-  },
+type CatalogItem = {
+  titleKey: string;
+  descriptionKey: string;
+  whyKey: string;
+  whyRequiredKey?: string;
+  searchQuery: string;
+  category: string;
+  image: string;
+};
+
+function item(id: string, searchQuery: string, whyRequired = false): CatalogItem {
+  const key = id.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
+  return {
+    titleKey: `products.items.${key}.title`,
+    descriptionKey: `products.items.${key}.description`,
+    whyKey: `products.items.${key}.why`,
+    whyRequiredKey: whyRequired ? `products.items.${key}.whyRequired` : undefined,
+    searchQuery,
+    category: id,
+    image: `/images/equipment/${id}.svg`,
+  };
+}
+
+const PRODUCT_CATALOG: Record<string, CatalogItem> = {
+  'resistance-bands': item('resistance-bands', 'Resistance Bands Set', true),
+  'yoga-mat': item('yoga-mat', 'Exercise Mat'),
+  'adjustable-dumbbells': item('adjustable-dumbbells', 'Adjustable Dumbbells'),
+  'lifting-gloves': item('lifting-gloves', 'Workout Gloves'),
+  kettlebell: item('kettlebell', 'Kettlebell'),
+  'pull-up-bar': item('pull-up-bar', 'Pull Up Bar'),
+  'jump-rope': item('jump-rope', 'Jump Rope'),
+  'foam-roller': item('foam-roller', 'Foam Roller'),
+  'adjustable-bench': item('adjustable-bench', 'Adjustable Workout Bench'),
+  'medicine-ball': item('medicine-ball', 'Medicine Ball'),
+  'suspension-trainer': item('suspension-trainer', 'Suspension Trainer'),
+  'weighted-vest': item('weighted-vest', 'Weighted Vest'),
+  'running-shoes': item('running-shoes', 'Running Shoes'),
+  'knee-sleeves': item('knee-sleeves', 'Knee Sleeves'),
 };
 
 function normalizeForMatch(str: string): string {
   return str.toLowerCase().trim();
 }
 
-function goalsInclude(goals: string[], term: string): boolean {
-  const normalized = normalizeForMatch(term);
-  return goals.some((g) => normalizeForMatch(g).includes(normalized) || normalized.includes(normalizeForMatch(g)));
-}
-
 function injuriesInclude(injuries: string[], term: string): boolean {
   const normalized = normalizeForMatch(term);
-  return injuries.some((i) => normalizeForMatch(i).includes(normalized) || normalized.includes(normalizeForMatch(i)));
+  return injuries.some((injury) => {
+    const value = normalizeForMatch(injury);
+    return value.includes(normalized) || normalized.includes(value);
+  });
 }
 
 /**
- * Returns up to 3 recommended products based on workout inputs.
- * Deduplicated, deterministic order.
+ * Up to 3 category searches that match this workout. No filler items.
+ * Bodyweight accessories stay optional. Search text is never stored as an ASIN.
  */
-export function getAffiliateRecommendations(inputs: WorkoutInputs): AffiliateProduct[] {
-  const { equipment, workoutType, duration, goals, injuries } = inputs;
-  const eq = normalizeForMatch(equipment);
-  const wt = normalizeForMatch(workoutType);
+export function getAffiliateRecommendations(
+  inputs: WorkoutInputs,
+  exerciseNames: string[] = [],
+  affiliateTag?: string | null
+): AffiliateProduct[] {
+  const equipment = normalizeForMatch(inputs.equipment || '');
+  const workoutType = normalizeForMatch(inputs.workoutType || '');
+  const exercises = exerciseNames.join(' ').toLowerCase();
+  const gym = equipment.includes('gym');
+  const bodyweight =
+    !gym &&
+    !equipment.includes('dumbbell') &&
+    !equipment.includes('resistance') &&
+    (equipment.includes('minimal') || equipment.includes('bodyweight') || equipment === '' || equipment.includes('none'));
+  const mentions = (pattern: RegExp) => pattern.test(exercises);
+  const picked: { id: string; relevance: AffiliateRelevance }[] = [];
   const added = new Set<string>();
-  const result: AffiliateProduct[] = [];
 
-  const add = (key: string) => {
-    if (added.has(key) || result.length >= 3) return;
-    const p = PRODUCT_CATALOG[key];
-    if (p) {
-      added.add(key);
-      result.push({
-        ...p,
-        affiliateUrl: buildAmazonSearchUrl(p.searchQuery),
-      });
-    }
+  const add = (id: string, relevance: AffiliateRelevance) => {
+    if (added.has(id) || !PRODUCT_CATALOG[id]) return;
+    added.add(id);
+    picked.push({ id, relevance });
   };
 
-  // If equipment includes Minimal/Bodyweight or resistance-bands
-  if (eq.includes('minimal') || eq.includes('bodyweight') || eq.includes('resistance')) {
-    add('resistance-bands');
-    add('yoga-mat');
-    add('foam-roller');
+  if (!gym && (equipment.includes('dumbbell') || mentions(/dumbbell/))) add('adjustable-dumbbells', 'required');
+  if (!gym && (equipment.includes('resistance') || mentions(/\bband/))) add('resistance-bands', 'required');
+  if (!gym && mentions(/kettlebell/)) add('kettlebell', 'required');
+  if (!gym && mentions(/pull-?\s?ups?|chin-?\s?ups?|pullups?|chinups?/)) add('pull-up-bar', 'required');
+  if (mentions(/jump\s?rope|skipping rope/)) add('jump-rope', 'required');
+  if (mentions(/medicine ball|med ball/)) add('medicine-ball', 'required');
+  if (!gym && mentions(/suspension trainer|\btrx\b/)) add('suspension-trainer', 'required');
+  if (!gym && mentions(/\bbench\b/)) add('adjustable-bench', 'required');
+  if (mentions(/weighted vest|weight vest/)) add('weighted-vest', 'required');
+  if (mentions(/foam roll/)) add('foam-roller', 'optional');
+  if (injuriesInclude(inputs.injuries || [], 'knee')) add('knee-sleeves', 'optional');
+  if (equipment.includes('dumbbell') || mentions(/dumbbell/)) add('lifting-gloves', 'optional');
+  if (mentions(/\b(run|jog|sprint)\b/) && /cardio|run|endurance/.test(`${workoutType} ${exercises}`)) {
+    add('running-shoes', 'optional');
   }
-
-  // If equipment includes Dumbbells or Full Gym
-  if (eq.includes('dumbbell') || eq.includes('full-gym')) {
-    add('adjustable-dumbbells');
-    add('lifting-gloves');
-    add('protein-shaker');
+  const hasRequired = picked.some((entry) => entry.relevance === 'required');
+  if (mentions(/push|plank|crunch|sit-?up|burpee|bridge|floor/) || (!hasRequired && bodyweight)) {
+    add('yoga-mat', 'optional');
   }
+  if (!hasRequired && bodyweight) add('resistance-bands', 'optional');
 
-  // If workout type includes Cardio or duration >= 40
-  if (wt.includes('cardio') || duration >= 40) {
-    add('electrolyte-powder');
-    add('running-shoes');
-    add('foam-roller');
-  }
+  const ordered = [
+    ...picked.filter((entry) => entry.relevance === 'required'),
+    ...picked.filter((entry) => entry.relevance === 'optional'),
+  ].slice(0, 3);
 
-  // If goals include muscle gain
-  if (goalsInclude(goals, 'muscle gain') || goalsInclude(goals, 'muscle')) {
-    add('whey-protein');
-  }
-
-  // If injuries include knee
-  if (injuriesInclude(injuries, 'knee')) {
-    add('knee-sleeves');
-  }
-
-  // Fallback: ensure we always have exactly 3 products
-  const fallbacks = ['foam-roller', 'yoga-mat', 'resistance-bands'] as const;
-  for (const f of fallbacks) {
-    if (result.length >= 3) break;
-    add(f);
-  }
-
-  return result.slice(0, 3);
+  return ordered.map(({ id, relevance }) => {
+    const product = PRODUCT_CATALOG[id];
+    const whyKey = relevance === 'required' && product.whyRequiredKey ? product.whyRequiredKey : product.whyKey;
+    return {
+      id,
+      titleKey: product.titleKey,
+      descriptionKey: product.descriptionKey,
+      whyKey,
+      searchQuery: product.searchQuery,
+      category: product.category,
+      image: product.image,
+      relevance,
+      affiliateUrl: buildAmazonSearchUrl(product.searchQuery, affiliateTag),
+      linkType: 'search' as const,
+    };
+  });
 }

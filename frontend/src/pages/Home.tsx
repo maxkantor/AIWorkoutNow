@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import WorkoutGenerator from '../components/WorkoutGenerator';
+import WorkoutDisplay from '../components/WorkoutDisplay';
 import PricingPlans from '../components/PricingPlans';
 import RestoreCredits from '../components/RestoreCredits';
 import PromoMedia from '../components/PromoMedia/PromoMedia';
@@ -307,8 +308,6 @@ function Home() {
             onGenerate={handleGenerateWorkout}
             loading={loading}
             error={error}
-            workout={workout}
-            lastPreferences={lastPreferences ?? undefined}
             disabled={!canGenerate || checkingAccess}
           />
               </div>
@@ -378,6 +377,12 @@ function Home() {
               </div>
             </aside>
           </div>
+
+          {workout && (
+            <div className="generated-workout-shell">
+              <WorkoutDisplay workout={workout} preferences={lastPreferences ?? undefined} />
+            </div>
+          )}
 
           {/* SEO content: first 100+ words with keywords, H2s */}
           <section className="mt-10 bg-white/70 rounded-2xl p-6 border border-slate-200 shadow-sm">

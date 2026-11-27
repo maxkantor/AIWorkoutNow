@@ -175,16 +175,121 @@
     "exercises": "Ejercicios",
     "setsReps": "{{sets}} series × {{reps}} repeticiones",
     "rest": "Descanso: {{rest}}",
-    "tips": "Consejos",
-    "generatedOn": "Generado el {{date}}"
+    "tips": "Consejos del entrenamiento",
+    "generatedOn": "Generado el {{date}}",
+    "print": "Imprimir entrenamiento",
+    "summaryAria": "Resumen del entrenamiento",
+    "fitnessLevel": "Nivel",
+    "workoutType": "Tipo",
+    "targetMuscles": "Músculos",
+    "targetDuration": "Duración prevista",
+    "targetDurationValue": "{{minutes}} min",
+    "targetDurationNote": "Duración planificada, no un tiempo medido",
+    "exerciseCount": "Ejercicios",
+    "totalSets": "Series totales",
+    "equipment": "Equipo",
+    "sets": "Series",
+    "reps": "Repeticiones",
+    "hold": "Mantener",
+    "duration": "Duración",
+    "restLabel": "Descanso",
+    "holdSeconds": "{{count}} segundos",
+    "exerciseNumber": "Ejercicio {{number}}",
+    "imageStart": "Posición inicial",
+    "imageFinish": "Posición final",
+    "imageDemo": "Demostración",
+    "imageAlt": "{{name}}: {{role}}",
+    "galleryAria": "Demostración de {{name}}",
+    "tipsWarmup": "Calentamiento",
+    "tipsTraining": "Entrenamiento",
+    "tipsRecovery": "Descanso y recuperación",
+    "tipsCooldown": "Vuelta a la calma"
   },
   "products": {
     "heading": "Equipo recomendado",
-    "subtitle": "Mejora tu entrenamiento con estos productos recomendados",
+    "subtitle": "Equipo recomendado para tu entrenamiento",
     "why": "Por qué:",
     "button": "Ver en Amazon",
+    "searchButton": "Comprar en Amazon",
     "ariaViewOnAmazon": "Ver {{title}} en Amazon",
-    "disclaimer": "Como Asociado de Amazon, ganamos con las compras que califican."
+    "ariaSearchOnAmazon": "Comprar {{title}} en Amazon",
+    "searchNote": "Abre una búsqueda en Amazon para este tipo de artículo, no una ficha de producto.",
+    "disclaimer": "As an Amazon Associate I earn from qualifying purchases.",
+    "required": "Se usa en este entrenamiento",
+    "optional": "Accesorio opcional",
+    "items": {
+      "resistanceBands": {
+        "title": "Set de bandas de resistencia",
+        "description": "Bandas para sumar resistencia al peso corporal.",
+        "why": "Forma opcional de añadir resistencia. No es necesaria en este entrenamiento de peso corporal.",
+        "whyRequired": "Este entrenamiento usa bandas de resistencia."
+      },
+      "yogaMat": {
+        "title": "Esterilla antideslizante",
+        "description": "Acolchado para ejercicios en el suelo.",
+        "why": "Acolchado opcional para el trabajo en el suelo."
+      },
+      "adjustableDumbbells": {
+        "title": "Mancuernas ajustables",
+        "description": "Mancuernas para los ejercicios de fuerza.",
+        "why": "Este entrenamiento usa mancuernas."
+      },
+      "liftingGloves": {
+        "title": "Guantes de entrenamiento",
+        "description": "Agarre opcional para mancuernas.",
+        "why": "Protección opcional de las manos en los ejercicios con mancuernas."
+      },
+      "runningShoes": {
+        "title": "Zapatillas para correr",
+        "description": "Calzado para entrenamientos de cardio.",
+        "why": "Calzado opcional para el cardio de este entrenamiento."
+      },
+      "kneeSleeves": {
+        "title": "Rodilleras",
+        "description": "Apoyo opcional si las rodillas lo necesitan.",
+        "why": "Apoyo opcional porque el entrenamiento incluye una limitación de rodilla."
+      },
+      "kettlebell": {
+        "title": "Pesa rusa",
+        "description": "Una pesa rusa para los balanceos de este plan.",
+        "why": "Este entrenamiento usa una pesa rusa."
+      },
+      "pullUpBar": {
+        "title": "Barra de dominadas",
+        "description": "Una barra para dominadas en casa.",
+        "why": "Este entrenamiento incluye dominadas."
+      },
+      "jumpRope": {
+        "title": "Cuerda para saltar",
+        "description": "Una cuerda para los intervalos de salto.",
+        "why": "Este entrenamiento incluye cuerda para saltar."
+      },
+      "foamRoller": {
+        "title": "Rodillo de espuma",
+        "description": "Un rodillo para la recuperación de este plan.",
+        "why": "Rodillo opcional porque el entrenamiento incluye rodillo de espuma."
+      },
+      "adjustableBench": {
+        "title": "Banco ajustable",
+        "description": "Un banco para los presses y apoyos.",
+        "why": "Este entrenamiento usa un banco."
+      },
+      "medicineBall": {
+        "title": "Balón medicinal",
+        "description": "Un balón para los lanzamientos de este plan.",
+        "why": "Este entrenamiento usa un balón medicinal."
+      },
+      "suspensionTrainer": {
+        "title": "Entrenador en suspensión",
+        "description": "Cintas para los ejercicios en suspensión.",
+        "why": "Este entrenamiento usa un entrenador en suspensión."
+      },
+      "weightedVest": {
+        "title": "Chaleco lastrado",
+        "description": "Un chaleco para los ejercicios con carga.",
+        "why": "Este entrenamiento usa un chaleco lastrado."
+      }
+    }
   },
   "promo": {
     "videoAria": "Video promocional de entrenamiento",
@@ -204,7 +309,7 @@
       "platform": "Plataforma"
     },
     "copyright": "© {{year}} AIWorkoutNow. Todos los derechos reservados.",
-    "amazonDisclosure": "Como Asociado de Amazon, ganamos con las compras que califican.",
+    "amazonDisclosure": "As an Amazon Associate I earn from qualifying purchases.",
     "engineeredBy": "Desarrollado por MK AI & Performance Systems"
   },
   "pages": {

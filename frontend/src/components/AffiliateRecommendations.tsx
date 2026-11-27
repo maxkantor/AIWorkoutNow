@@ -1,36 +1,50 @@
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getAffiliateRecommendations, AffiliateProduct } from '../services/recommendations/affiliateRecommendations';
 import type { WorkoutInputs } from '../services/recommendations/affiliateRecommendations';
 import { trackAffiliateClickGA4 } from '../utils/affiliateTracking';
 import { trackAffiliateClick } from '../services/api';
 import { getDeviceId } from '../utils/storage';
+import { AMAZON_ASSOCIATE_DISCLOSURE, getAffiliateTag, initAffiliateTag } from '../utils/amazonAffiliate';
 import './AffiliateRecommendations.css';
 
 interface AffiliateRecommendationsProps {
   preferences: WorkoutInputs;
   workoutId: string;
+  exerciseNames?: string[];
 }
 
-function AffiliateRecommendations({ preferences, workoutId }: AffiliateRecommendationsProps) {
+function AffiliateRecommendations({ preferences, workoutId, exerciseNames = [] }: AffiliateRecommendationsProps) {
   const { t } = useTranslation();
-  const products = getAffiliateRecommendations(preferences);
+  const [tag, setTag] = useState<string | null>(getAffiliateTag());
+
+  useEffect(() => {
+    let alive = true;
+    initAffiliateTag().then((value) => {
+      if (alive) setTag(value);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const products = getAffiliateRecommendations(preferences, exerciseNames, tag);
 
   if (products.length === 0) return null;
 
   const handleClick = (product: AffiliateProduct) => {
-    // GA4 event before navigation
     trackAffiliateClickGA4({
       provider: 'amazon',
-      itemTitle: product.title,
-      category: product.category,
+      itemTitle: t(product.titleKey),
+      category: product.id,
       placement: 'post_workout',
       workoutType: preferences.workoutType,
       equipmentAvailable: preferences.equipment,
+      linkType: 'search',
     });
 
-    // Backend tracking (uses searchQuery as identifier)
     const deviceId = getDeviceId();
-    trackAffiliateClick(deviceId, product.searchQuery, workoutId, product.category);
+    trackAffiliateClick(deviceId, 'search-link', workoutId, product.id);
 
     window.open(product.affiliateUrl, '_blank', 'noopener,noreferrer');
   };
@@ -41,32 +55,47 @@ function AffiliateRecommendations({ preferences, workoutId }: AffiliateRecommend
         {t('products.subtitle')}
       </h3>
       <div className="affiliate-recommendations-list" role="list">
-        {products.map((product, index) => (
-          <article key={index} className="affiliate-recommendations-card" role="listitem">
-            <h4 className="affiliate-recommendations-card-title">{product.title}</h4>
-            <p className="affiliate-recommendations-card-desc">{product.description}</p>
-            <p className="affiliate-recommendations-card-why">
-              <em><strong>{t('products.why')}</strong> {product.why}</em>
-            </p>
-            <a
-              href={product.affiliateUrl}
-              target="_blank"
-              rel="sponsored noopener noreferrer"
-              className="affiliate-recommendations-button"
-              onClick={(e) => {
-                e.preventDefault();
-                handleClick(product);
-              }}
-              aria-label={t('products.ariaViewOnAmazon', { title: product.title })}
-            >
-              {t('products.button')}
-            </a>
-          </article>
-        ))}
+        {products.map((product) => {
+          const title = t(product.titleKey);
+          return (
+            <article key={product.id} className="affiliate-recommendations-card" role="listitem">
+              <img
+                className="affiliate-recommendations-image"
+                src={product.image}
+                alt=""
+                onError={(event) => {
+                  event.currentTarget.style.display = 'none';
+                }}
+              />
+              <p className={`affiliate-recommendations-badge affiliate-recommendations-badge--${product.relevance}`}>
+                {t(product.relevance === 'required' ? 'products.required' : 'products.optional')}
+              </p>
+              <h4 className="affiliate-recommendations-card-title">{title}</h4>
+              <p className="affiliate-recommendations-card-description">{t(product.descriptionKey)}</p>
+              <p className="affiliate-recommendations-card-why">{t(product.whyKey)}</p>
+              <a
+                href={product.affiliateUrl}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                className="affiliate-recommendations-button"
+                onClick={(e) => {
+                  e.preventDefault();
+                  handleClick(product);
+                }}
+                aria-label={t('products.ariaSearchOnAmazon', { title })}
+              >
+                {t('products.searchButton')}
+              </a>
+              <p className="affiliate-recommendations-search-note">{t('products.searchNote')}</p>
+            </article>
+          );
+        })}
       </div>
-      <p className="affiliate-recommendations-disclosure">
-        <small>{t('products.disclaimer')}</small>
-      </p>
+      {tag && (
+        <p className="affiliate-recommendations-disclosure">
+          <small>{AMAZON_ASSOCIATE_DISCLOSURE}</small>
+        </p>
+      )}
     </section>
   );
 }

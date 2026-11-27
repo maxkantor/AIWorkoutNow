@@ -358,8 +358,14 @@ public class PricingController : ControllerBase
     [HttpOptions("amazon-associate-tag")]
     public async Task<IActionResult> GetAmazonAssociateTag()
     {
-        var tag = await _configService.GetAmazonAssociateIdAsync();
-        return Ok(new { tag });
+        var raw = await _configService.GetAmazonAssociateIdAsync();
+        if (!AmazonAssociateTag.TryNormalize(raw, out var tag, out var error))
+        {
+            Console.WriteLine($"[AffiliateConfig] {error}");
+            return Ok(new { tag = "", affiliateEnabled = false });
+        }
+
+        return Ok(new { tag, affiliateEnabled = true });
     }
 
     [HttpGet("free-workouts-remaining")]

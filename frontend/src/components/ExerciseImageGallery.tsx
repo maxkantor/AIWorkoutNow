@@ -1,17 +1,20 @@
 import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { getExerciseImages, type ExerciseImage } from '../utils/exerciseImages';
 import './ExerciseImageGallery.css';
 
 interface ExerciseImageGalleryProps {
   exerciseName: string;
+  equipment?: string;
 }
 
 /**
- * Horizontal demo-image row (ChatGPT-style). Hides broken images gracefully.
+ * One or two verified demonstration photos. Broken images are removed.
+ * Nothing is shown when the library has no verified match.
  */
-export default function ExerciseImageGallery({ exerciseName }: ExerciseImageGalleryProps) {
-  const initial = getExerciseImages(exerciseName, 3);
-  const [images, setImages] = useState<ExerciseImage[]>(initial);
+export default function ExerciseImageGallery({ exerciseName, equipment }: ExerciseImageGalleryProps) {
+  const { t } = useTranslation();
+  const [images, setImages] = useState<ExerciseImage[]>(() => getExerciseImages(exerciseName, equipment));
 
   if (images.length === 0) return null;
 
@@ -20,19 +23,31 @@ export default function ExerciseImageGallery({ exerciseName }: ExerciseImageGall
   };
 
   return (
-    <div className="exercise-image-gallery" role="group" aria-label={`${exerciseName} demonstration images`}>
-      {images.map((img) => (
-        <figure key={img.url} className="exercise-image-gallery__figure">
-          <img
-            src={img.url}
-            alt={img.alt}
-            loading="lazy"
-            decoding="async"
-            className="exercise-image-gallery__img"
-            onError={() => handleError(img.url)}
-          />
-        </figure>
-      ))}
+    <div className="exercise-image-gallery" role="group" aria-label={t('workoutDisplay.galleryAria', { name: exerciseName })}>
+      {images.map((img) => {
+        const roleLabel = t(
+          img.role === 'start'
+            ? 'workoutDisplay.imageStart'
+            : img.role === 'finish'
+              ? 'workoutDisplay.imageFinish'
+              : 'workoutDisplay.imageDemo'
+        );
+        return (
+          <figure key={img.url} className="exercise-image-gallery__figure">
+            <img
+              src={img.url}
+              alt={t('workoutDisplay.imageAlt', { name: exerciseName, role: roleLabel })}
+              loading="lazy"
+              decoding="async"
+              className="exercise-image-gallery__img"
+              onError={() => handleError(img.url)}
+            />
+            {images.length === 2 && (
+              <figcaption className="exercise-image-gallery__caption">{roleLabel}</figcaption>
+            )}
+          </figure>
+        );
+      })}
     </div>
   );
 }

@@ -10,6 +10,8 @@ export interface AffiliateClickPayload {
   placement: 'post_workout';
   workoutType: string;
   equipmentAvailable: string;
+  /** Click only. Never a purchase or revenue event. */
+  linkType?: 'search' | 'product';
 }
 
 declare global {

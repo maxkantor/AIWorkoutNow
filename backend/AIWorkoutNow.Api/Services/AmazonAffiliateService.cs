@@ -11,6 +11,7 @@ public class AmazonAffiliateService : IAmazonAffiliateService
     private readonly string _affiliateClicksTable;
     private readonly string _region;
     private string? _cachedAssociateId;
+    private DateTime _associateIdCachedAt = DateTime.MinValue;
 
     public AmazonAffiliateService(IAmazonDynamoDB dynamoDB, IConfigService configService)
     {
@@ -21,47 +22,73 @@ public class AmazonAffiliateService : IAmazonAffiliateService
         _affiliateClicksTable = $"{tablePrefix}-AffiliateClicks";
     }
 
-    private string GetAssociateId()
+    private string? GetAssociateId()
     {
-        if (_cachedAssociateId != null) return _cachedAssociateId;
-        var tag = _configService.GetAmazonAssociateIdAsync().Result;
-        _cachedAssociateId = !string.IsNullOrEmpty(tag) ? tag : "aiworkoutnow-20";
-        return _cachedAssociateId;
+        if (_cachedAssociateId != null && DateTime.UtcNow - _associateIdCachedAt < AmazonAssociateTag.RefreshInterval)
+        {
+            return string.IsNullOrEmpty(_cachedAssociateId) ? null : _cachedAssociateId;
+        }
+
+        var raw = _configService.GetAmazonAssociateIdAsync().GetAwaiter().GetResult();
+        if (!AmazonAssociateTag.TryNormalize(raw, out var tag, out var error))
+        {
+            Console.WriteLine($"[AffiliateConfig] {error}");
+            _cachedAssociateId = "";
+            _associateIdCachedAt = DateTime.UtcNow;
+            return null;
+        }
+
+        _cachedAssociateId = tag;
+        _associateIdCachedAt = DateTime.UtcNow;
+        return tag;
+    }
+
+    private string WithTag(string url)
+    {
+        var tag = GetAssociateId();
+        if (string.IsNullOrEmpty(tag)) return url;
+        var separator = url.Contains('?') ? "&" : "?";
+        return $"{url}{separator}tag={Uri.EscapeDataString(tag)}";
     }
 
     public string GenerateAffiliateLink(string asin, string? linkText = null)
     {
-        // For ASIN-based links (if ASIN is provided)
-        if (!string.IsNullOrEmpty(asin) && asin.StartsWith("B", StringComparison.OrdinalIgnoreCase))
+        if (IsAmazonAsin(asin))
         {
-            var baseUrl = "https://www.amazon.com";
-            var link = $"{baseUrl}/dp/{asin}?tag={GetAssociateId()}";
-            
-            if (!string.IsNullOrEmpty(linkText))
+            var link = WithTag($"https://www.amazon.com/dp/{asin}");
+            if (!string.IsNullOrEmpty(GetAssociateId()) && !string.IsNullOrEmpty(linkText))
             {
-                link += $"&linkCode=ll1&linkId={linkText}";
+                link += $"&linkCode=ll1&linkId={Uri.EscapeDataString(linkText)}";
             }
-            
             return link;
         }
-        
-        // For search-based links (using keywords)
+
         return GenerateSearchAffiliateLink(asin, linkText);
+    }
+
+    private static bool IsAmazonAsin(string? value)
+    {
+        if (string.IsNullOrWhiteSpace(value) || value.Length != 10) return false;
+        if (!value.StartsWith("B", StringComparison.OrdinalIgnoreCase)) return false;
+        foreach (var ch in value)
+        {
+            if (!char.IsLetterOrDigit(ch)) return false;
+        }
+        return true;
     }
 
     private string GenerateSearchAffiliateLink(string searchKeywords, string? linkText = null)
     {
         // Amazon Associates search link format
         // Format: https://www.amazon.com/s?k={keywords}&tag={ASSOCIATE_ID}
-        var baseUrl = "https://www.amazon.com";
-        var encodedKeywords = Uri.EscapeDataString(searchKeywords);
-        var link = $"{baseUrl}/s?k={encodedKeywords}&tag={GetAssociateId()}";
-        
-        if (!string.IsNullOrEmpty(linkText))
+        var encodedKeywords = Uri.EscapeDataString(searchKeywords ?? "");
+        var link = WithTag($"https://www.amazon.com/s?k={encodedKeywords}");
+
+        if (!string.IsNullOrEmpty(GetAssociateId()) && !string.IsNullOrEmpty(linkText))
         {
-            link += $"&linkCode=ll2&linkId={linkText}";
+            link += $"&linkCode=ll2&linkId={Uri.EscapeDataString(linkText)}";
         }
-        
+
         return link;
     }
 
@@ -91,16 +118,15 @@ public class AmazonAffiliateService : IAmazonAffiliateService
                 ? product.SearchKeywords 
                 : (!string.IsNullOrEmpty(product.Category) ? product.Category : product.Title);
             
-            // Generate affiliate link using search terms
+            // Generate affiliate link using search terms. Do not copy the query into ASIN.
             product.AffiliateLink = GenerateSearchAffiliateLink(
                 searchTerms, 
                 $"{workoutType}-{product.Category}"
             );
-            
-            // Set ASIN to search keywords for tracking purposes (we'll track by keywords)
-            if (string.IsNullOrEmpty(product.ASIN))
+
+            if (!IsAmazonAsin(product.ASIN))
             {
-                product.ASIN = searchTerms; // Use keywords as identifier for tracking
+                product.ASIN = string.Empty;
             }
         }
 

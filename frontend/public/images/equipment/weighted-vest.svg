@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img">
+  <rect width="160" height="160" rx="18" fill="#eef3f8"/>
+  
+    <path d="M48 40h64l10 18v62H38V58z" fill="#16324f"/>
+    <path d="M62 40v18h36V40" fill="none" stroke="#dbeafe" stroke-width="6"/>
+    <rect x="54" y="72" width="52" height="28" rx="6" fill="#2f6fed"/>
+  
+</svg>

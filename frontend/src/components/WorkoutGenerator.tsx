@@ -1,6 +1,5 @@
 import { forwardRef, useImperativeHandle, useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import WorkoutDisplay from './WorkoutDisplay';
 import WorkoutProgressEmoji from './WorkoutProgressEmoji';
 import './WorkoutGenerator.css';
 
@@ -33,8 +32,6 @@ interface WorkoutGeneratorProps {
   onGenerate: (preferences: any) => void;
   loading: boolean;
   error: string | null;
-  workout: any;
-  lastPreferences?: any;
   disabled?: boolean;
   /** Route-based defaults applied only on first render; user changes are preserved */
   initialDefaults?: WorkoutGeneratorInitialDefaults;
@@ -48,7 +45,7 @@ const DEFAULT_DURATION = '30';
 const DEFAULT_EQUIPMENT = 'minimal';
 
 const WorkoutGenerator = forwardRef<WorkoutGeneratorHandle, WorkoutGeneratorProps>(function WorkoutGenerator(
-  { onGenerate, loading, error, workout, lastPreferences, disabled = false, initialDefaults, onPreferencesChange },
+  { onGenerate, loading, error, disabled = false, initialDefaults, onPreferencesChange },
   ref
 ) {
   const { t } = useTranslation();
@@ -203,24 +200,6 @@ const WorkoutGenerator = forwardRef<WorkoutGeneratorHandle, WorkoutGeneratorProp
           )}
         </button>
       </form>
-
-      {workout && (
-        <div id="workout-results">
-          <WorkoutDisplay
-            workout={workout}
-            preferences={
-            lastPreferences ?? {
-              fitnessLevel,
-              workoutType,
-              duration: parseInt(duration, 10),
-              equipment,
-              injuries: injuries.split(',').filter((i) => i.trim()),
-              goals: goals.split(',').filter((g) => g.trim()),
-            }
-          }
-        />
-        </div>
-      )}
     </div>
   );
 });

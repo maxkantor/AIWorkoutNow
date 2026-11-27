@@ -108,10 +108,14 @@ aws ssm put-parameter \
   --type String \
   --overwrite
 
-# Amazon Associates ID (for affiliate links)
+# Amazon Associates tracking ID.
+# This parameter is the only source for affiliate links. The API refreshes it
+# every 5 minutes and rejects missing, malformed, or unverified IDs
+# (including a27a1e1fq1ncs-20 and aiworkoutnow-20). Links then omit the tag.
+# Prepared correction. Do not run until the account owner approves it.
 aws ssm put-parameter \
   --name /aiworkoutnow/amazon-associate-id \
-  --value "your-associate-id-20" \
+  --value "maxkantorcook-20" \
   --type SecureString \
   --overwrite
 ```

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img">
+  <rect width="360" height="240" fill="#eef3f8"/>
+  <line x1="36" y1="206" x2="324" y2="206" stroke="#d5dde6" stroke-width="8" stroke-linecap="round"/>
+  <line x1="188" y1="72" x2="188" y2="126" stroke="#2f6fed" stroke-width="16" stroke-linecap="round"/><line x1="180" y1="82" x2="166" y2="122" stroke="#16324f" stroke-width="8" stroke-linecap="round"/><line x1="188" y1="126" x2="132" y2="158" stroke="#16324f" stroke-width="8" stroke-linecap="round"/><line x1="132" y1="158" x2="104" y2="204" stroke="#16324f" stroke-width="8" stroke-linecap="round"/><line x1="188" y1="126" x2="236" y2="186" stroke="#16324f" stroke-width="8" stroke-linecap="round"/><line x1="236" y1="186" x2="278" y2="204" stroke="#16324f" stroke-width="8" stroke-linecap="round"/><circle cx="188" cy="54" r="16" fill="#f0c9a0"/><circle cx="104" cy="204" r="7" fill="#111827"/><circle cx="278" cy="204" r="7" fill="#111827"/>
+</svg>

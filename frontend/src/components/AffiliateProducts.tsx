@@ -1,69 +1,56 @@
-import { getAffiliateTag } from '../utils/amazonAffiliate';
+import { AMAZON_ASSOCIATE_DISCLOSURE, buildAmazonSearchUrl, getAffiliateTag } from '../utils/amazonAffiliate';
 import './AffiliateProducts.css';
 
 interface AffiliateProductsProps {
   workoutType: string;
 }
 
+/**
+ * Unused legacy card. Category searches only. No invented ASINs or prices.
+ */
 function AffiliateProducts({ workoutType }: AffiliateProductsProps) {
-  // Map workout types to relevant Amazon products
-  const getProductsForWorkoutType = (type: string) => {
-    const productMap: Record<string, any[]> = {
-      'full-body': [
-        { name: 'Adjustable Dumbbells', asin: 'B08XYZ1234', category: 'equipment' },
-        { name: 'Yoga Mat', asin: 'B08ABC5678', category: 'equipment' },
-        { name: 'Resistance Bands Set', asin: 'B08DEF9012', category: 'equipment' },
-      ],
-      'cardio': [
-        { name: 'Jump Rope', asin: 'B08GHI3456', category: 'equipment' },
-        { name: 'Foam Roller', asin: 'B08JKL7890', category: 'recovery' },
-        { name: 'Heart Rate Monitor', asin: 'B08MNO1234', category: 'tracking' },
-      ],
-      'strength': [
-        { name: 'Adjustable Dumbbells', asin: 'B08XYZ1234', category: 'equipment' },
-        { name: 'Weight Bench', asin: 'B08PQR5678', category: 'equipment' },
-        { name: 'Protein Powder', asin: 'B08STU9012', category: 'nutrition' },
-      ],
-      'yoga': [
-        { name: 'Yoga Mat', asin: 'B08ABC5678', category: 'equipment' },
-        { name: 'Yoga Blocks', asin: 'B08VWX3456', category: 'equipment' },
-        { name: 'Yoga Strap', asin: 'B08YZA7890', category: 'equipment' },
-      ],
-    };
-
-    return productMap[type] || productMap['full-body'];
+  const productMap: Record<string, { name: string; query: string }[]> = {
+    'full-body': [
+      { name: 'Adjustable Dumbbells', query: 'Adjustable Dumbbells' },
+      { name: 'Exercise Mat', query: 'Exercise Mat' },
+      { name: 'Resistance Bands Set', query: 'Resistance Bands Set' },
+    ],
+    cardio: [
+      { name: 'Jump Rope', query: 'Jump Rope' },
+      { name: 'Foam Roller', query: 'Foam Roller' },
+    ],
+    strength: [
+      { name: 'Adjustable Dumbbells', query: 'Adjustable Dumbbells' },
+      { name: 'Adjustable Workout Bench', query: 'Adjustable Workout Bench' },
+    ],
+    yoga: [
+      { name: 'Exercise Mat', query: 'Exercise Mat' },
+    ],
   };
 
-  const products = getProductsForWorkoutType(workoutType);
-
-  const associateTag = getAffiliateTag();
-
-  const generateAffiliateLink = (asin: string) => {
-    return `https://www.amazon.com/dp/${asin}?tag=${associateTag}&linkCode=ogi&th=1&psc=1`;
-  };
+  const products = productMap[workoutType] || productMap['full-body'];
+  const tag = getAffiliateTag();
 
   return (
     <div className="affiliate-products">
-      <h3 className="affiliate-title">Recommended Equipment & Products</h3>
-      <p className="affiliate-disclosure">
-        As an Amazon Associate, we earn from qualifying purchases. These products may enhance your workout experience.
-      </p>
-      
+      <h3 className="affiliate-title">Recommended Equipment</h3>
+      {tag && <p className="affiliate-disclosure">{AMAZON_ASSOCIATE_DISCLOSURE}</p>}
       <div className="products-grid">
-        {products.map((product, index) => (
-          <div key={index} className="product-card">
+        {products.map((product) => (
+          <div key={product.query} className="product-card">
             <div className="product-info">
               <h4>{product.name}</h4>
-              <span className="product-category">{product.category}</span>
+              <span className="product-category">Equipment category</span>
             </div>
             <a
-              href={generateAffiliateLink(product.asin)}
+              href={buildAmazonSearchUrl(product.query, tag)}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="sponsored noopener noreferrer"
               className="product-link"
             >
-              View on Amazon →
+              Shop on Amazon
             </a>
+            <p>Opens an Amazon search for this type of item, not a specific product page.</p>
           </div>
         ))}
       </div>
@@ -72,5 +59,3 @@ function AffiliateProducts({ workoutType }: AffiliateProductsProps) {
 }
 
 export default AffiliateProducts;
-
-

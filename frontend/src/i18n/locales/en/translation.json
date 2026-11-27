@@ -175,16 +175,121 @@
     "exercises": "Exercises",
     "setsReps": "{{sets}} sets × {{reps}} reps",
     "rest": "Rest: {{rest}}",
-    "tips": "Tips",
-    "generatedOn": "Generated on {{date}}"
+    "tips": "Workout tips",
+    "generatedOn": "Generated on {{date}}",
+    "print": "Print workout",
+    "summaryAria": "Workout summary",
+    "fitnessLevel": "Fitness level",
+    "workoutType": "Workout type",
+    "targetMuscles": "Target muscles",
+    "targetDuration": "Target duration",
+    "targetDurationValue": "{{minutes}} min",
+    "targetDurationNote": "Planned length, not a measured time",
+    "exerciseCount": "Exercises",
+    "totalSets": "Total sets",
+    "equipment": "Equipment",
+    "sets": "Sets",
+    "reps": "Reps",
+    "hold": "Hold",
+    "duration": "Duration",
+    "restLabel": "Rest",
+    "holdSeconds": "{{count}} seconds",
+    "exerciseNumber": "Exercise {{number}}",
+    "imageStart": "Starting position",
+    "imageFinish": "Finishing position",
+    "imageDemo": "Demonstration",
+    "imageAlt": "{{name}}: {{role}}",
+    "galleryAria": "{{name}} demonstration",
+    "tipsWarmup": "Warm-up",
+    "tipsTraining": "Training",
+    "tipsRecovery": "Rest and recovery",
+    "tipsCooldown": "Cool-down"
   },
   "products": {
     "heading": "Recommended Equipment",
-    "subtitle": "Enhance your workout with these recommended products",
-    "why": "Why:",
+    "subtitle": "Recommended Equipment for Your Workout",
+    "why": "Why this workout:",
     "button": "View on Amazon",
+    "searchButton": "Shop on Amazon",
     "ariaViewOnAmazon": "View {{title}} on Amazon",
-    "disclaimer": "As an Amazon Associate, we earn from qualifying purchases."
+    "ariaSearchOnAmazon": "Shop on Amazon for {{title}}",
+    "searchNote": "Opens an Amazon search for this type of item, not a specific product page.",
+    "disclaimer": "As an Amazon Associate I earn from qualifying purchases.",
+    "required": "Used in this workout",
+    "optional": "Optional accessory",
+    "items": {
+      "resistanceBands": {
+        "title": "Resistance Bands Set",
+        "description": "Bands you can add to bodyweight exercises.",
+        "why": "Optional way to add resistance. Not required for this bodyweight workout.",
+        "whyRequired": "This workout uses resistance bands."
+      },
+      "yogaMat": {
+        "title": "Non-Slip Yoga Mat",
+        "description": "Cushion for floor exercises.",
+        "why": "Optional cushion for the floor work in this workout."
+      },
+      "adjustableDumbbells": {
+        "title": "Adjustable Dumbbells Set",
+        "description": "Dumbbells for the strength moves in this plan.",
+        "why": "This workout uses dumbbells."
+      },
+      "liftingGloves": {
+        "title": "Lifting Gloves",
+        "description": "Optional grip support for dumbbell work.",
+        "why": "Optional hand protection for the dumbbell exercises."
+      },
+      "runningShoes": {
+        "title": "Running Shoes",
+        "description": "Shoes for cardio workouts.",
+        "why": "Optional footwear for the cardio in this workout."
+      },
+      "kneeSleeves": {
+        "title": "Knee Sleeves",
+        "description": "Optional support if your knees need it.",
+        "why": "Optional support because this workout was generated with a knee limitation."
+      },
+      "kettlebell": {
+        "title": "Kettlebell",
+        "description": "A kettlebell for the swings and holds in this plan.",
+        "why": "This workout uses a kettlebell."
+      },
+      "pullUpBar": {
+        "title": "Pull-Up Bar",
+        "description": "A bar for pull-ups and chin-ups at home.",
+        "why": "This workout includes pull-ups or chin-ups."
+      },
+      "jumpRope": {
+        "title": "Jump Rope",
+        "description": "A rope for the skipping intervals in this plan.",
+        "why": "This workout includes jump rope."
+      },
+      "foamRoller": {
+        "title": "Foam Roller",
+        "description": "A roller for the recovery work in this plan.",
+        "why": "Optional roller because this workout includes foam rolling."
+      },
+      "adjustableBench": {
+        "title": "Adjustable Bench",
+        "description": "A bench for the pressing and supported moves.",
+        "why": "This workout uses a bench."
+      },
+      "medicineBall": {
+        "title": "Medicine Ball",
+        "description": "A ball for the throws and slams in this plan.",
+        "why": "This workout uses a medicine ball."
+      },
+      "suspensionTrainer": {
+        "title": "Suspension Trainer",
+        "description": "Straps for the suspension exercises in this plan.",
+        "why": "This workout uses a suspension trainer."
+      },
+      "weightedVest": {
+        "title": "Weighted Vest",
+        "description": "A vest for the loaded bodyweight moves.",
+        "why": "This workout uses a weighted vest."
+      }
+    }
   },
   "promo": {
     "videoAria": "Workout promo video",
@@ -214,7 +319,7 @@
     },
     "copyright": "© {{year}} AIWorkoutNow. All rights reserved.",
     "engineeredBy": "Engineered by MK AI & Performance Systems",
-    "amazonDisclosure": "As an Amazon Associate, we earn from qualifying purchases."
+    "amazonDisclosure": "As an Amazon Associate I earn from qualifying purchases."
   },
   "pages": {
     "home": {

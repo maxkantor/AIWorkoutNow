@@ -175,16 +175,121 @@
     "exercises": "व्यायाम",
     "setsReps": "{{sets}} सेट × {{reps}} रेप्स",
     "rest": "आराम: {{rest}}",
-    "tips": "टिप्स",
-    "generatedOn": "{{date}} को जनरेट किया गया"
+    "tips": "वर्कआउट सुझाव",
+    "generatedOn": "{{date}} को जनरेट किया गया",
+    "print": "वर्कआउट प्रिंट करें",
+    "summaryAria": "वर्कआउट सारांश",
+    "fitnessLevel": "स्तर",
+    "workoutType": "प्रकार",
+    "targetMuscles": "मांसपेशियाँ",
+    "targetDuration": "लक्षित अवधि",
+    "targetDurationValue": "{{minutes}} मिनट",
+    "targetDurationNote": "योजना की अवधि, मापा गया समय नहीं",
+    "exerciseCount": "व्यायाम",
+    "totalSets": "कुल सेट",
+    "equipment": "उपकरण",
+    "sets": "सेट",
+    "reps": "रेप्स",
+    "hold": "होल्ड",
+    "duration": "अवधि",
+    "restLabel": "आराम",
+    "holdSeconds": "{{count}} सेकंड",
+    "exerciseNumber": "व्यायाम {{number}}",
+    "imageStart": "शुरुआती स्थिति",
+    "imageFinish": "अंतिम स्थिति",
+    "imageDemo": "प्रदर्शन",
+    "imageAlt": "{{name}}: {{role}}",
+    "galleryAria": "{{name}} का प्रदर्शन",
+    "tipsWarmup": "वार्म-अप",
+    "tipsTraining": "ट्रेनिंग",
+    "tipsRecovery": "आराम और रिकवरी",
+    "tipsCooldown": "कूल-डाउन"
   },
   "products": {
     "heading": "सिफ़ारिश किया गया उपकरण",
-    "subtitle": "इन सुझाए गए उत्पादों से अपने वर्कआउट को बेहतर बनाएं",
+    "subtitle": "आपके वर्कआउट के लिए सुझाया उपकरण",
     "why": "क्यों:",
     "button": "Amazon पर देखें",
+    "searchButton": "Amazon पर खरीदें",
     "ariaViewOnAmazon": "Amazon पर {{title}} देखें",
-    "disclaimer": "Amazon Associate के रूप में, हम योग्य खरीदारी से कमाई करते हैं।"
+    "ariaSearchOnAmazon": "Amazon पर {{title}} खरीदें",
+    "searchNote": "यह किसी उत्पाद पृष्ठ के बजाय इस तरह की वस्तु की Amazon खोज खोलता है।",
+    "disclaimer": "As an Amazon Associate I earn from qualifying purchases.",
+    "required": "इस वर्कआउट में उपयोग",
+    "optional": "वैकल्पिक सहायक उपकरण",
+    "items": {
+      "resistanceBands": {
+        "title": "रेसिस्टेंस बैंड सेट",
+        "description": "बॉडीवेट व्यायाम के लिए बैंड।",
+        "why": "प्रतिरोध जोड़ने का वैकल्पिक तरीका। इस बॉडीवेट वर्कआउट के लिए आवश्यक नहीं।",
+        "whyRequired": "इस वर्कआउट में रेसिस्टेंस बैंड का उपयोग है।"
+      },
+      "yogaMat": {
+        "title": "नॉन-स्लिप योगा मैट",
+        "description": "फर्श के व्यायाम के लिए गद्दी।",
+        "why": "फर्श के काम के लिए वैकल्पिक गद्दी।"
+      },
+      "adjustableDumbbells": {
+        "title": "एडजस्टेबल डम्बल सेट",
+        "description": "स्ट्रेंथ मूव्स के लिए डम्बल।",
+        "why": "इस वर्कआउट में डम्बल का उपयोग है।"
+      },
+      "liftingGloves": {
+        "title": "लिफ्टिंग ग्लव्स",
+        "description": "डम्बल काम के लिए वैकल्पिक ग्रिप।",
+        "why": "डम्बल व्यायाम के लिए वैकल्पिक हाथ सुरक्षा।"
+      },
+      "runningShoes": {
+        "title": "रनिंग शूज़",
+        "description": "कार्डियो के लिए जूते।",
+        "why": "इस वर्कआउट के कार्डियो के लिए वैकल्पिक जूते।"
+      },
+      "kneeSleeves": {
+        "title": "नी स्लीव्स",
+        "description": "घुटने के लिए वैकल्पिक सपोर्ट।",
+        "why": "वैकल्पिक सपोर्ट, क्योंकि वर्कआउट में घुटने की सीमा दी गई है।"
+      },
+      "kettlebell": {
+        "title": "केटलबेल",
+        "description": "इस प्लान के स्विंग के लिए केटलबेल।",
+        "why": "इस वर्कआउट में केटलबेल का उपयोग है।"
+      },
+      "pullUpBar": {
+        "title": "पुल-अप बार",
+        "description": "घर पर पुल-अप के लिए बार।",
+        "why": "इस वर्कआउट में पुल-अप या चिन-अप हैं।"
+      },
+      "jumpRope": {
+        "title": "जंप रोप",
+        "description": "इस प्लान के स्किपिंग इंटरवल के लिए रस्सी।",
+        "why": "इस वर्कआउट में जंप रोप है।"
+      },
+      "foamRoller": {
+        "title": "फोम रोलर",
+        "description": "इस प्लान की रिकवरी के लिए रोलर।",
+        "why": "वैकल्पिक रोलर, क्योंकि वर्कआउट में फोम रोलिंग है।"
+      },
+      "adjustableBench": {
+        "title": "एडजस्टेबल बेंच",
+        "description": "प्रेस और सहारे वाले मूव्स के लिए बेंच।",
+        "why": "इस वर्कआउट में बेंच का उपयोग है।"
+      },
+      "medicineBall": {
+        "title": "मेडिसिन बॉल",
+        "description": "इस प्लान के थ्रो के लिए बॉल।",
+        "why": "इस वर्कआउट में मेडिसिन बॉल का उपयोग है।"
+      },
+      "suspensionTrainer": {
+        "title": "सस्पेंशन ट्रेनर",
+        "description": "सस्पेंशन व्यायाम के लिए स्ट्रैप।",
+        "why": "इस वर्कआउट में सस्पेंशन ट्रेनर का उपयोग है।"
+      },
+      "weightedVest": {
+        "title": "वेटेड वेस्ट",
+        "description": "लोडेड बॉडीवेट मूव्स के लिए वेस्ट।",
+        "why": "इस वर्कआउट में वेटेड वेस्ट का उपयोग है।"
+      }
+    }
   },
   "promo": {
     "videoAria": "वर्कआउट प्रोमो वीडियो",
@@ -204,7 +309,7 @@
       "platform": "प्लेटफ़ॉर्म"
     },
     "copyright": "© {{year}} AIWorkoutNow. सर्वाधिकार सुरक्षित।",
-    "amazonDisclosure": "Amazon Associate के रूप में, हम योग्य खरीदारी से कमाई करते हैं।",
+    "amazonDisclosure": "As an Amazon Associate I earn from qualifying purchases.",
     "engineeredBy": "MK AI & Performance Systems द्वारा"
   },
   "pages": {

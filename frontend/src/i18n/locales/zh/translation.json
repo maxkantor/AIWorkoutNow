@@ -175,16 +175,121 @@
     "exercises": "动作",
     "setsReps": "{{sets}} 组 × {{reps}} 次",
     "rest": "休息：{{rest}}",
-    "tips": "提示",
-    "generatedOn": "生成日期：{{date}}"
+    "tips": "训练提示",
+    "generatedOn": "生成日期：{{date}}",
+    "print": "打印训练",
+    "summaryAria": "训练摘要",
+    "fitnessLevel": "水平",
+    "workoutType": "类型",
+    "targetMuscles": "目标肌群",
+    "targetDuration": "目标时长",
+    "targetDurationValue": "{{minutes}} 分钟",
+    "targetDurationNote": "计划时长，不是实测时间",
+    "exerciseCount": "动作数",
+    "totalSets": "总组数",
+    "equipment": "器械",
+    "sets": "组数",
+    "reps": "次数",
+    "hold": "保持",
+    "duration": "时长",
+    "restLabel": "休息",
+    "holdSeconds": "{{count}} 秒",
+    "exerciseNumber": "动作 {{number}}",
+    "imageStart": "起始姿势",
+    "imageFinish": "结束姿势",
+    "imageDemo": "示范",
+    "imageAlt": "{{name}}：{{role}}",
+    "galleryAria": "{{name}} 示范",
+    "tipsWarmup": "热身",
+    "tipsTraining": "训练",
+    "tipsRecovery": "休息与恢复",
+    "tipsCooldown": "放松"
   },
   "products": {
     "heading": "推荐器械",
-    "subtitle": "用这些推荐产品提升你的训练体验",
+    "subtitle": "为本套训练推荐的器械",
     "why": "原因：",
     "button": "在 Amazon 查看",
+    "searchButton": "在亚马逊选购",
     "ariaViewOnAmazon": "在 Amazon 查看 {{title}}",
-    "disclaimer": "作为 Amazon Associate，我们会从符合条件的购买中获得收益。"
+    "ariaSearchOnAmazon": "在亚马逊选购{{title}}",
+    "searchNote": "打开的是该类商品的 Amazon 搜索，不是具体商品页。",
+    "disclaimer": "As an Amazon Associate I earn from qualifying purchases.",
+    "required": "本训练会用到",
+    "optional": "可选配件",
+    "items": {
+      "resistanceBands": {
+        "title": "弹力带套装",
+        "description": "可为自重动作增加阻力。",
+        "why": "增加阻力的可选方式。这套自重训练并不必须。",
+        "whyRequired": "这套训练使用弹力带。"
+      },
+      "yogaMat": {
+        "title": "防滑瑜伽垫",
+        "description": "地面动作的缓冲。",
+        "why": "地面动作的可选缓冲。"
+      },
+      "adjustableDumbbells": {
+        "title": "可调节哑铃",
+        "description": "力量动作使用的哑铃。",
+        "why": "这套训练使用哑铃。"
+      },
+      "liftingGloves": {
+        "title": "训练手套",
+        "description": "哑铃动作的可选握力保护。",
+        "why": "哑铃动作的可选手部保护。"
+      },
+      "runningShoes": {
+        "title": "跑鞋",
+        "description": "有氧训练用鞋。",
+        "why": "这套训练中有氧部分的可选鞋履。"
+      },
+      "kneeSleeves": {
+        "title": "护膝",
+        "description": "膝盖需要时的可选支撑。",
+        "why": "可选支撑，因为生成时注明了膝盖限制。"
+      },
+      "kettlebell": {
+        "title": "壶铃",
+        "description": "用于这套计划中的摆动和支撑。",
+        "why": "这套训练使用壶铃。"
+      },
+      "pullUpBar": {
+        "title": "引体向上杆",
+        "description": "在家做引体向上的横杆。",
+        "why": "这套训练包含引体向上。"
+      },
+      "jumpRope": {
+        "title": "跳绳",
+        "description": "用于这套计划中的跳绳间歇。",
+        "why": "这套训练包含跳绳。"
+      },
+      "foamRoller": {
+        "title": "泡沫轴",
+        "description": "用于这套计划中的恢复动作。",
+        "why": "可选泡沫轴，因为训练包含泡沫轴滚动。"
+      },
+      "adjustableBench": {
+        "title": "可调节训练凳",
+        "description": "用于推举和需要支撑的动作。",
+        "why": "这套训练使用训练凳。"
+      },
+      "medicineBall": {
+        "title": "药球",
+        "description": "用于这套计划中的抛掷。",
+        "why": "这套训练使用药球。"
+      },
+      "suspensionTrainer": {
+        "title": "悬挂训练带",
+        "description": "用于这套计划中的悬挂动作。",
+        "why": "这套训练使用悬挂训练带。"
+      },
+      "weightedVest": {
+        "title": "负重背心",
+        "description": "用于加重的自重动作。",
+        "why": "这套训练使用负重背心。"
+      }
+    }
   },
   "promo": {
     "videoAria": "训练宣传视频",
@@ -204,7 +309,7 @@
       "platform": "平台"
     },
     "copyright": "© {{year}} AIWorkoutNow。保留所有权利。",
-    "amazonDisclosure": "作为 Amazon Associate，我们会从符合条件的购买中获得收益。",
+    "amazonDisclosure": "As an Amazon Associate I earn from qualifying purchases.",
     "engineeredBy": "由 MK AI & Performance Systems 开发"
   },
   "pages": {

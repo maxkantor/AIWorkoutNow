@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO';
 import WorkoutGenerator from '../components/WorkoutGenerator';
+import WorkoutDisplay from '../components/WorkoutDisplay';
 import PricingPlans from '../components/PricingPlans';
 import RestoreCredits from '../components/RestoreCredits';
 import { getDeviceId, setTokenBalance as updateTokenStorage } from '../utils/storage';
@@ -142,8 +143,6 @@ function AIWorkoutGeneratorPage() {
                 onGenerate={handleGenerateWorkout}
                 loading={loading}
                 error={error}
-                workout={workout}
-                lastPreferences={lastPreferences ?? undefined}
                 disabled={!canGenerate || checkingAccess}
               />
             </section>
@@ -170,6 +169,11 @@ function AIWorkoutGeneratorPage() {
               <p>{t('pages.aiWorkoutGenerator.faq.homeGymA')}</p>
             </section>
           </div>
+          {workout && (
+            <div className="generated-workout-shell">
+              <WorkoutDisplay workout={workout} preferences={lastPreferences ?? undefined} />
+            </div>
+          )}
         </div>
       </div>
     </>

@@ -2,7 +2,7 @@ namespace AIWorkoutNow.Api.Models;
 
 public class ProductRecommendation
 {
-    public string ASIN { get; set; } = string.Empty; // Can be actual ASIN or search keywords for tracking
+    public string ASIN { get; set; } = string.Empty; // Verified Amazon ASIN only. Search text belongs in SearchKeywords.
     public string Title { get; set; } = string.Empty;
     public string? Description { get; set; }
     public string? ImageUrl { get; set; }

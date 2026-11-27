@@ -4,6 +4,7 @@ import SEO from '../components/SEO';
 import Breadcrumbs from '../components/Breadcrumbs';
 import WorkoutTypeHero from '../components/WorkoutTypeHero';
 import WorkoutGenerator, { type WorkoutGeneratorHandle, type WorkoutGeneratorPreferences } from '../components/WorkoutGenerator';
+import WorkoutDisplay from '../components/WorkoutDisplay';
 import GenerationLoadingModal from '../components/GenerationLoadingModal';
 import FAQAccordion from '../components/FAQAccordion';
 import GeneratorStickyBar from '../components/GeneratorStickyBar';
@@ -226,8 +227,6 @@ export default function WorkoutPlanGeneratorPage() {
                 onGenerate={handleGenerateWorkout}
                 loading={loading}
                 error={error}
-                workout={workout}
-                lastPreferences={lastPreferences}
                 disabled={!canGenerate || checkingAccess}
                 initialDefaults={DEFAULT_GENERATOR_CONFIG}
                 onPreferencesChange={setLatestPreferences}
@@ -236,6 +235,11 @@ export default function WorkoutPlanGeneratorPage() {
 
             <FAQAccordion title="Frequently asked questions" items={content.faqItems} />
           </div>
+          {workout && (
+            <div className="generated-workout-shell">
+              <WorkoutDisplay workout={workout} preferences={lastPreferences ?? undefined} />
+            </div>
+          )}
         </div>
         <GeneratorStickyBar
           visible={isFormVisible}
