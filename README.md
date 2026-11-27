@@ -110,9 +110,10 @@ aws ssm put-parameter \
 
 # Amazon Associates tracking ID.
 # This parameter is the only source for affiliate links. The API refreshes it
-# every 5 minutes and rejects missing, malformed, or unverified IDs
+# every 5 minutes and rejects missing, malformed, or rejected IDs
 # (including a27a1e1fq1ncs-20 and aiworkoutnow-20). Links then omit the tag.
-# Prepared correction. Do not run until the account owner approves it.
+# Applied value: maxkantorcook-20. https://aiworkoutnow.com is registered
+# on that Associates account. Change the value here only to replace the tag.
 aws ssm put-parameter \
   --name /aiworkoutnow/amazon-associate-id \
   --value "maxkantorcook-20" \
