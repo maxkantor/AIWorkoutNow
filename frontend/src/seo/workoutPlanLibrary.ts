@@ -198,6 +198,12 @@ export const WORKOUT_PLAN_LIBRARY: Record<string, PlanPageDefinition> = {
         amazonUrlPlaceholder: '__AMAZON_LINK_PULL_UP_BAR__',
         category: 'Equipment',
       },
+      {
+        name: 'Protein Shaker Bottle',
+        description: 'A shaker bottle.',
+        amazonUrlPlaceholder: '__AMAZON_LINK_PROTEIN_SHAKER__',
+        category: 'Accessories',
+      },
     ],
   },
 
@@ -327,6 +333,12 @@ export const WORKOUT_PLAN_LIBRARY: Record<string, PlanPageDefinition> = {
         description: 'Portable cardio for warm-up or HIIT rounds.',
         amazonUrlPlaceholder: '__AMAZON_LINK_JUMP_ROPE__',
         category: 'Equipment',
+      },
+      {
+        name: 'Electrolyte Powder',
+        description: 'Electrolyte powder.',
+        amazonUrlPlaceholder: '__AMAZON_LINK_ELECTROLYTE_POWDER__',
+        category: 'Accessories',
       },
     ],
   },
@@ -463,6 +475,12 @@ export const WORKOUT_PLAN_LIBRARY: Record<string, PlanPageDefinition> = {
         amazonUrlPlaceholder: '__AMAZON_LINK_RESISTANCE_BANDS_STRENGTH__',
         category: 'Equipment',
       },
+      {
+        name: 'Whey Protein Powder',
+        description: 'Whey protein powder.',
+        amazonUrlPlaceholder: '__AMAZON_LINK_WHEY_PROTEIN__',
+        category: 'Accessories',
+      },
     ],
   },
 
@@ -591,6 +609,12 @@ export const WORKOUT_PLAN_LIBRARY: Record<string, PlanPageDefinition> = {
         description: 'For warm-up and accessory work.',
         amazonUrlPlaceholder: '__AMAZON_LINK_RESISTANCE_BANDS__',
         category: 'Equipment',
+      },
+      {
+        name: 'Electrolyte Powder',
+        description: 'Electrolyte powder.',
+        amazonUrlPlaceholder: '__AMAZON_LINK_ELECTROLYTE_POWDER__',
+        category: 'Accessories',
       },
     ],
   },

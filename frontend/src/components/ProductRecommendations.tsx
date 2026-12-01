@@ -19,12 +19,17 @@ function ProductRecommendations({ products, workoutId }: ProductRecommendationsP
     const deviceId = getDeviceId();
     
     // Track the click
-    await trackAffiliateClick(
+    const asin = /^B[A-Za-z0-9]{9}$/.test(product.asin || '') ? product.asin : null;
+    await trackAffiliateClick({
       deviceId,
-      product.asin,
+      asin,
       workoutId,
-      product.category
-    );
+      linkText: product.category,
+      searchQuery: product.title,
+      category: product.category,
+      placement: 'post_workout',
+      linkType: asin ? 'dp' : 'search',
+    });
     
     // Open affiliate link in new tab
     window.open(product.affiliateLink, '_blank', 'noopener,noreferrer');

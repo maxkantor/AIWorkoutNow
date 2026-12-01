@@ -190,7 +190,7 @@ export default function WorkoutTypePage() {
   const tipsList = getArray<string>(t('pages.workoutPlan.tips.' + type, { returnObjects: true }), page.tips);
   type EquipmentItem = { name?: string; description?: string };
   const translatedEquipment = getArray<EquipmentItem>(t('pages.workoutPlan.equipment.' + type, { returnObjects: true }), []);
-  const productsToShow: AffiliateProduct[] = page.affiliateProducts.map((p, i) => {
+  const productsToShow: AffiliateProduct[] = page.affiliateProducts.slice(0, 3).map((p, i) => {
     const tr = translatedEquipment[i];
     return {
       ...p,
@@ -250,7 +250,13 @@ export default function WorkoutTypePage() {
               </section>
             )}
 
-            <EquipmentRecommendations products={productsToShow} title={safeT(t, 'pages.workoutPlan.sectionEquipment')} />
+            <EquipmentRecommendations
+              products={productsToShow}
+              title={safeT(t, 'pages.workoutPlan.sectionEquipment')}
+              workoutType={initialDefaults?.workoutType || type || ''}
+              equipmentAvailable={initialDefaults?.equipment || ''}
+              workoutId={type || ''}
+            />
 
             <section id={GENERATOR_SECTION_ID} ref={sectionRef} aria-labelledby="generator-heading">
               <div

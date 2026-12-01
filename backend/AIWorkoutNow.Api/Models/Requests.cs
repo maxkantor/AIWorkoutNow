@@ -37,9 +37,13 @@ public class SendEmailRequest
 public class AffiliateClickRequest
 {
     public string DeviceId { get; set; } = string.Empty;
-    public string ASIN { get; set; } = string.Empty;
+    public string? ASIN { get; set; }
     public string WorkoutId { get; set; } = string.Empty;
     public string? LinkText { get; set; }
+    public string? SearchQuery { get; set; }
+    public string? Category { get; set; }
+    public string? Placement { get; set; }
+    public string? LinkType { get; set; }
 }
 
 public class ContactReplyRequest

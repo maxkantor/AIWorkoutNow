@@ -1,4 +1,5 @@
 using Amazon.DynamoDBv2;
+using Amazon.DynamoDBv2.Model;
 using AIWorkoutNow.Api.Controllers;
 using AIWorkoutNow.Api.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -86,6 +87,60 @@ public class AmazonAssociateTagTests
         var ok = Assert.IsAssignableFrom<OkObjectResult>(result);
         Assert.Equal("", GetProp<string>(ok.Value!, "tag"));
         Assert.False(GetProp<bool>(ok.Value!, "affiliateEnabled"));
+    }
+
+    [Fact]
+    public async Task TrackAffiliateClick_StoresTheAsinApartFromTheSearchQuery()
+    {
+        var saved = await CaptureClick("B01AVDVHTI", "Resistance Bands Set", "resistance-bands", "post_workout", "dp");
+
+        Assert.Equal("B01AVDVHTI", saved.Item["ASIN"].S);
+        Assert.Equal("Resistance Bands Set", saved.Item["SearchQuery"].S);
+        Assert.Equal("resistance-bands", saved.Item["Category"].S);
+        Assert.Equal("post_workout", saved.Item["Placement"].S);
+        Assert.Equal("dp", saved.Item["LinkType"].S);
+        Assert.NotEqual(saved.Item["SearchQuery"].S, saved.Item["ASIN"].S);
+    }
+
+    [Fact]
+    public async Task TrackAffiliateClick_DoesNotStoreASearchStringAsTheAsin()
+    {
+        var saved = await CaptureClick("Running Shoes", "Running Shoes", "running-shoes", "workout_type_page", "search");
+
+        Assert.False(saved.Item.ContainsKey("ASIN"));
+        Assert.Equal("Running Shoes", saved.Item["SearchQuery"].S);
+        Assert.Equal("running-shoes", saved.Item["Category"].S);
+        Assert.Equal("workout_type_page", saved.Item["Placement"].S);
+        Assert.Equal("search", saved.Item["LinkType"].S);
+    }
+
+    private static async Task<PutItemRequest> CaptureClick(
+        string? asin,
+        string searchQuery,
+        string category,
+        string placement,
+        string linkType)
+    {
+        PutItemRequest? saved = null;
+        var dynamo = new Mock<IAmazonDynamoDB>();
+        dynamo
+            .Setup(d => d.PutItemAsync(It.IsAny<PutItemRequest>(), It.IsAny<CancellationToken>()))
+            .Callback<PutItemRequest, CancellationToken>((request, _) => saved = request)
+            .ReturnsAsync(new PutItemResponse());
+        var service = new AmazonAffiliateService(dynamo.Object, new Mock<IConfigService>().Object);
+
+        await service.TrackAffiliateClickAsync(
+            "device-1",
+            asin,
+            "workout-1",
+            "Resistance Bands Set",
+            searchQuery,
+            category,
+            placement,
+            linkType);
+
+        Assert.NotNull(saved);
+        return saved!;
     }
 
     private static AmazonAffiliateService CreateService(string configuredTag)

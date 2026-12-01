@@ -227,22 +227,30 @@ export async function getAdminStats(token: string) {
   return response.json();
 }
 
-export async function trackAffiliateClick(
-  deviceId: string,
-  asin: string,
-  workoutId: string,
-  linkText?: string
-): Promise<void> {
+export async function trackAffiliateClick(click: {
+  deviceId: string;
+  asin: string | null;
+  workoutId: string;
+  linkText?: string;
+  searchQuery?: string;
+  category?: string;
+  placement?: string;
+  linkType?: string;
+}): Promise<void> {
   const response = await fetch(`${API_BASE_URL}/track-affiliate-click`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
     body: JSON.stringify({
-      deviceId,
-      asin,
-      workoutId,
-      linkText,
+      deviceId: click.deviceId,
+      asin: click.asin,
+      workoutId: click.workoutId,
+      linkText: click.linkText,
+      searchQuery: click.searchQuery,
+      category: click.category,
+      placement: click.placement,
+      linkType: click.linkType,
     }),
   });
 
