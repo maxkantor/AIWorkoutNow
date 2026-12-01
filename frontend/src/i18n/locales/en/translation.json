@@ -288,6 +288,21 @@
         "title": "Weighted Vest",
         "description": "A vest for the loaded bodyweight moves.",
         "why": "This workout uses a weighted vest."
+      },
+      "wheyProtein": {
+        "title": "Whey Protein Powder",
+        "description": "Whey protein powder.",
+        "why": "Optional item for this strength workout."
+      },
+      "electrolytePowder": {
+        "title": "Electrolyte Powder",
+        "description": "Electrolyte powder.",
+        "why": "Optional item for this cardio workout."
+      },
+      "proteinShaker": {
+        "title": "Protein Shaker Bottle",
+        "description": "A shaker bottle.",
+        "why": "Optional bottle listed with this workout."
       }
     }
   },
@@ -634,13 +649,13 @@
       },
       "equipment": {
         "women": [{"name": "Resistance Bands Set", "description": "Versatile for glutes, arms, and legs. Easy to store and travel."}, {"name": "Yoga Mat", "description": "Non-slip surface for floor work and stretching."}],
-        "men": [{"name": "Adjustable Dumbbells", "description": "Space-saving weights for strength and muscle at home."}, {"name": "Pull-Up Bar", "description": "For back and grip strength. Doorway or wall mount."}],
+        "men": [{"name": "Adjustable Dumbbells", "description": "Space-saving weights for strength and muscle at home."}, {"name": "Pull-Up Bar", "description": "For back and grip strength. Doorway or wall mount."}, {"name": "Protein Shaker Bottle", "description": "A shaker bottle."}],
         "beginners": [{"name": "Resistance Bands", "description": "Low-impact option for building strength at home."}, {"name": "Yoga Mat", "description": "Comfortable surface for floor exercises and stretching."}],
-        "hiit": [{"name": "Fitness Tracker", "description": "Track heart rate and intervals during HIIT."}, {"name": "Resistance Bands", "description": "Add resistance to bodyweight HIIT moves."}],
+        "hiit": [{"name": "Fitness Tracker", "description": "Track heart rate and intervals during HIIT."}, {"name": "Resistance Bands", "description": "Add resistance to bodyweight HIIT moves."}, {"name": "Electrolyte Powder", "description": "Electrolyte powder."}],
         "home": [{"name": "Resistance Bands Set", "description": "Versatile for home strength and mobility."}, {"name": "Yoga Mat", "description": "For floor work and stretching."}],
-        "strength": [{"name": "Dumbbell Set", "description": "Versatile weights for strength at home or gym."}, {"name": "Resistance Bands", "description": "For activation, rows, and leg work."}],
+        "strength": [{"name": "Dumbbell Set", "description": "Versatile weights for strength at home or gym."}, {"name": "Resistance Bands", "description": "For activation, rows, and leg work."}, {"name": "Whey Protein Powder", "description": "Whey protein powder."}],
         "weight-loss": [{"name": "Fitness Tracker", "description": "Track heart rate and activity to support your goals."}],
-        "endurance": [{"name": "Fitness Tracker", "description": "Track heart rate and pace for endurance training."}, {"name": "Resistance Bands", "description": "For warm-up and accessory work."}]
+        "endurance": [{"name": "Fitness Tracker", "description": "Track heart rate and pace for endurance training."}, {"name": "Resistance Bands", "description": "For warm-up and accessory work."}, {"name": "Electrolyte Powder", "description": "Electrolyte powder."}]
       },
       "faq": {
         "women": [{"question": "Is the workout generator for women free?", "answer": "Yes. You get 3 free workouts with no signup. After that you can unlock more with a one-time payment."}, {"question": "Can I use it at home?", "answer": "Yes. Select your equipment (e.g. minimal or dumbbells) and get home-friendly plans."}, {"question": "What goals can I pick?", "answer": "You can focus on strength, toning, fat loss, or general fitness. The generator adapts to your choices."}],

@@ -62,14 +62,16 @@ function AffiliateRecommendations({ preferences, workoutId, exerciseNames = [] }
           const title = t(product.titleKey);
           return (
             <article key={product.id} className="affiliate-recommendations-card" role="listitem">
-              <img
-                className="affiliate-recommendations-image"
-                src={product.image}
-                alt=""
-                onError={(event) => {
-                  event.currentTarget.style.display = 'none';
-                }}
-              />
+              {product.image ? (
+                <img
+                  className="affiliate-recommendations-image"
+                  src={product.image}
+                  alt=""
+                  onError={(event) => {
+                    event.currentTarget.style.display = 'none';
+                  }}
+                />
+              ) : null}
               <p className={`affiliate-recommendations-badge affiliate-recommendations-badge--${product.relevance}`}>
                 {t(product.relevance === 'required' ? 'products.required' : 'products.optional')}
               </p>

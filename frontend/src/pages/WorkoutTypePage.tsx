@@ -190,7 +190,7 @@ export default function WorkoutTypePage() {
   const tipsList = getArray<string>(t('pages.workoutPlan.tips.' + type, { returnObjects: true }), page.tips);
   type EquipmentItem = { name?: string; description?: string };
   const translatedEquipment = getArray<EquipmentItem>(t('pages.workoutPlan.equipment.' + type, { returnObjects: true }), []);
-  const productsToShow: AffiliateProduct[] = page.affiliateProducts.map((p, i) => {
+  const productsToShow: AffiliateProduct[] = page.affiliateProducts.slice(0, 3).map((p, i) => {
     const tr = translatedEquipment[i];
     return {
       ...p,

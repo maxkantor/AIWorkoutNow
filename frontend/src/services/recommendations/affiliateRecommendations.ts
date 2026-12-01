@@ -42,7 +42,7 @@ type CatalogItem = {
   image: string;
 };
 
-function item(id: string, searchQuery: string, whyRequired = false): CatalogItem {
+function item(id: string, searchQuery: string, whyRequired = false, withImage = true): CatalogItem {
   const key = id.replace(/-([a-z])/g, (_, letter: string) => letter.toUpperCase());
   return {
     titleKey: `products.items.${key}.title`,
@@ -52,7 +52,7 @@ function item(id: string, searchQuery: string, whyRequired = false): CatalogItem
     searchQuery: approvedSearchQuery(id, searchQuery),
     asin: approvedAsin(id),
     category: id,
-    image: `/images/equipment/${id}.svg`,
+    image: withImage ? `/images/equipment/${id}.svg` : '',
   };
 }
 
@@ -71,6 +71,9 @@ const PRODUCT_CATALOG: Record<string, CatalogItem> = {
   'weighted-vest': item('weighted-vest', 'Weighted Vest'),
   'running-shoes': item('running-shoes', 'Running Shoes'),
   'knee-sleeves': item('knee-sleeves', 'Knee Sleeves'),
+  'whey-protein': item('whey-protein', 'Whey Protein Powder', false, false),
+  'electrolyte-powder': item('electrolyte-powder', 'Electrolyte Powder', false, false),
+  'protein-shaker': item('protein-shaker', 'Protein Shaker Bottle', false, false),
 };
 
 function normalizeForMatch(str: string): string {
@@ -133,6 +136,16 @@ export function getAffiliateRecommendations(
     add('yoga-mat', 'optional');
   }
   if (!hasRequired && bodyweight) add('resistance-bands', 'optional');
+
+  const goals = (inputs.goals || []).join(' ').toLowerCase();
+  const context = `${workoutType} ${goals}`;
+  const strengthContext = /strength|muscle|hypertrophy|\bpower\b/.test(context);
+  const cardioContext = /cardio|hiit|endurance|stamina|conditioning/.test(context) || mentions(/\b(run|jog|sprint)\b/);
+  if (strengthContext) {
+    add('whey-protein', 'optional');
+    add('protein-shaker', 'optional');
+  }
+  if (cardioContext) add('electrolyte-powder', 'optional');
 
   const ordered = [
     ...picked.filter((entry) => entry.relevance === 'required'),

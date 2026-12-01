@@ -39,6 +39,9 @@ const PLACEHOLDER_IDS: Record<string, string> = {
   __AMAZON_LINK_EXERCISE_MAT__: 'yoga-mat',
   __AMAZON_LINK_ADJUSTABLE_DUMBBELLS__: 'adjustable-dumbbells',
   __AMAZON_LINK_DUMBBELL_SET__: 'adjustable-dumbbells',
+  __AMAZON_LINK_WHEY_PROTEIN__: 'whey-protein',
+  __AMAZON_LINK_ELECTROLYTE_POWDER__: 'electrolyte-powder',
+  __AMAZON_LINK_PROTEIN_SHAKER__: 'protein-shaker',
 };
 
 export function approvedAsin(id: string): string | null {

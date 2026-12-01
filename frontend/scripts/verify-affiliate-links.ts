@@ -61,6 +61,41 @@ if (cards.length > 3) failed = true;
 const dumbbellCard = cards.find((card) => card.id === 'adjustable-dumbbells');
 if (!dumbbellCard || dumbbellCard.affiliateUrl !== expected[3][1] || dumbbellCard.asin !== 'B00A21NRNO') failed = true;
 
+const strengthSupplements = getAffiliateRecommendations(
+  { fitnessLevel: 'intermediate', workoutType: 'strength', duration: 30, equipment: 'gym', injuries: [], goals: ['strength'] },
+  [],
+  tag
+);
+const cardioSupplements = getAffiliateRecommendations(
+  { fitnessLevel: 'intermediate', workoutType: 'endurance', duration: 30, equipment: 'gym', injuries: [], goals: [] },
+  [],
+  tag
+);
+console.log('picker supplements');
+for (const card of [...strengthSupplements, ...cardioSupplements]) {
+  console.log(`${card.id}\t${card.relevance}\t${card.affiliateUrl}\t${card.asin}`);
+}
+const expectOptional = (list: typeof strengthSupplements, id: string, href: string) => {
+  const card = list.find((item) => item.id === id);
+  if (!card || card.relevance !== 'optional' || card.affiliateUrl !== href || list.length > 3) failed = true;
+};
+expectOptional(strengthSupplements, 'whey-protein', 'https://www.amazon.com/dp/B000QSNYGI?tag=maxkantorcook-20');
+expectOptional(strengthSupplements, 'protein-shaker', 'https://www.amazon.com/dp/B0B1375HLR?tag=maxkantorcook-20');
+expectOptional(cardioSupplements, 'electrolyte-powder', 'https://www.amazon.com/dp/B0BQ4G7LY8?tag=maxkantorcook-20');
+if (strengthSupplements.some((card) => card.relevance === 'required') || cardioSupplements.some((card) => card.relevance === 'required')) {
+  failed = true;
+}
+
+const wheyLink = resolvePlaceholderLink('__AMAZON_LINK_WHEY_PROTEIN__', 'Whey Protein Powder', tag);
+const electrolyteLink = resolvePlaceholderLink('__AMAZON_LINK_ELECTROLYTE_POWDER__', 'Electrolyte Powder', tag);
+const shakerLink = resolvePlaceholderLink('__AMAZON_LINK_PROTEIN_SHAKER__', 'Protein Shaker Bottle', tag);
+console.log(`placeholder whey\t${wheyLink.href}`);
+console.log(`placeholder electrolyte\t${electrolyteLink.href}`);
+console.log(`placeholder shaker\t${shakerLink.href}`);
+if (wheyLink.href !== 'https://www.amazon.com/dp/B000QSNYGI?tag=maxkantorcook-20') failed = true;
+if (electrolyteLink.href !== 'https://www.amazon.com/dp/B0BQ4G7LY8?tag=maxkantorcook-20') failed = true;
+if (shakerLink.href !== 'https://www.amazon.com/dp/B0B1375HLR?tag=maxkantorcook-20') failed = true;
+
 const generated = buildAffiliateClickRecords({
   itemTitle: 'Adjustable Dumbbells Set',
   category: 'adjustable-dumbbells',
