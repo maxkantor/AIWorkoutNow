@@ -133,7 +133,15 @@ public class AmazonAffiliateService : IAmazonAffiliateService
         return recommendations;
     }
 
-    public async Task TrackAffiliateClickAsync(string deviceId, string asin, string workoutId, string? linkText = null)
+    public async Task TrackAffiliateClickAsync(
+        string deviceId,
+        string? asin,
+        string workoutId,
+        string? linkText = null,
+        string? searchQuery = null,
+        string? category = null,
+        string? placement = null,
+        string? linkType = null)
     {
         try
         {
@@ -141,12 +149,21 @@ public class AmazonAffiliateService : IAmazonAffiliateService
             {
                 ["ClickId"] = new AttributeValue { S = Guid.NewGuid().ToString() },
                 ["DeviceId"] = new AttributeValue { S = deviceId },
-                ["ASIN"] = new AttributeValue { S = asin },
                 ["WorkoutId"] = new AttributeValue { S = workoutId },
                 ["Timestamp"] = new AttributeValue { S = DateTime.UtcNow.ToString("O") },
                 ["LinkText"] = new AttributeValue { S = linkText ?? "unknown" },
                 ["Region"] = new AttributeValue { S = _region }
             };
+
+            if (IsAmazonAsin(asin))
+            {
+                click["ASIN"] = new AttributeValue { S = asin! };
+            }
+
+            AddText(click, "SearchQuery", searchQuery);
+            AddText(click, "Category", category);
+            AddText(click, "Placement", placement);
+            AddText(click, "LinkType", linkType);
 
             await _dynamoDB.PutItemAsync(new PutItemRequest
             {
@@ -158,6 +175,14 @@ public class AmazonAffiliateService : IAmazonAffiliateService
         {
             // Log error but don't fail the request
             Console.WriteLine($"Error tracking affiliate click: {ex.Message}");
+        }
+    }
+
+    private static void AddText(Dictionary<string, AttributeValue> item, string name, string? value)
+    {
+        if (!string.IsNullOrWhiteSpace(value))
+        {
+            item[name] = new AttributeValue { S = value };
         }
     }
 }

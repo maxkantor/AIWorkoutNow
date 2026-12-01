@@ -250,7 +250,13 @@ export default function WorkoutTypePage() {
               </section>
             )}
 
-            <EquipmentRecommendations products={productsToShow} title={safeT(t, 'pages.workoutPlan.sectionEquipment')} />
+            <EquipmentRecommendations
+              products={productsToShow}
+              title={safeT(t, 'pages.workoutPlan.sectionEquipment')}
+              workoutType={initialDefaults?.workoutType || type || ''}
+              equipmentAvailable={initialDefaults?.equipment || ''}
+              workoutId={type || ''}
+            />
 
             <section id={GENERATOR_SECTION_ID} ref={sectionRef} aria-labelledby="generator-heading">
               <div

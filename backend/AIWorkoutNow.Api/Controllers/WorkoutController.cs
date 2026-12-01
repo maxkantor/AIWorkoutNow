@@ -309,7 +309,11 @@ public class WorkoutController : ControllerBase
                 request.DeviceId,
                 request.ASIN,
                 request.WorkoutId,
-                request.LinkText
+                request.LinkText,
+                request.SearchQuery,
+                request.Category,
+                request.Placement,
+                request.LinkType
             );
             return Ok(new { message = "Click tracked successfully" });
         }

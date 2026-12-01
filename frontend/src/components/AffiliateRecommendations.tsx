@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getAffiliateRecommendations, AffiliateProduct } from '../services/recommendations/affiliateRecommendations';
 import type { WorkoutInputs } from '../services/recommendations/affiliateRecommendations';
-import { trackAffiliateClickGA4 } from '../utils/affiliateTracking';
+import { buildAffiliateClickRecords, trackAffiliateClickGA4 } from '../utils/affiliateTracking';
 import { trackAffiliateClick } from '../services/api';
 import { getDeviceId } from '../utils/storage';
 import { AMAZON_ASSOCIATE_DISCLOSURE, getAffiliateTag, initAffiliateTag } from '../utils/amazonAffiliate';
@@ -33,18 +33,21 @@ function AffiliateRecommendations({ preferences, workoutId, exerciseNames = [] }
   if (products.length === 0) return null;
 
   const handleClick = (product: AffiliateProduct) => {
-    trackAffiliateClickGA4({
-      provider: 'amazon',
+    const click = buildAffiliateClickRecords({
       itemTitle: t(product.titleKey),
       category: product.id,
       placement: 'post_workout',
       workoutType: preferences.workoutType,
       equipmentAvailable: preferences.equipment,
-      linkType: 'search',
+      asin: product.asin,
+      searchQuery: product.searchQuery,
+      linkType: product.linkType,
+      deviceId: getDeviceId(),
+      workoutId,
+      linkText: product.id,
     });
-
-    const deviceId = getDeviceId();
-    trackAffiliateClick(deviceId, 'search-link', workoutId, product.id);
+    trackAffiliateClickGA4(click.ga4);
+    trackAffiliateClick(click.backend);
 
     window.open(product.affiliateUrl, '_blank', 'noopener,noreferrer');
   };
@@ -86,7 +89,9 @@ function AffiliateRecommendations({ preferences, workoutId, exerciseNames = [] }
               >
                 {t('products.searchButton')}
               </a>
-              <p className="affiliate-recommendations-search-note">{t('products.searchNote')}</p>
+              {product.linkType === 'search' && (
+                <p className="affiliate-recommendations-search-note">{t('products.searchNote')}</p>
+              )}
             </article>
           );
         })}

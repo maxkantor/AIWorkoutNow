@@ -1,10 +1,10 @@
 /**
  * Deterministic recommendation engine for post-workout affiliate products.
  * Suggests at most three items that match the workout's equipment.
- * Links are Amazon searches. Search text is never stored as an ASIN.
+ * An approved ASIN becomes a product link. Everything else stays a search.
  */
 
-import { buildAmazonSearchUrl } from '../../utils/amazonAffiliate';
+import { approvedAsin, approvedSearchQuery, resolveAffiliateLink } from '../../utils/affiliateCatalog';
 
 export type AffiliateRelevance = 'required' | 'optional';
 
@@ -18,7 +18,8 @@ export interface AffiliateProduct {
   image: string;
   relevance: AffiliateRelevance;
   affiliateUrl: string;
-  linkType: 'search';
+  asin: string | null;
+  linkType: 'dp' | 'search';
 }
 
 export interface WorkoutInputs {
@@ -36,6 +37,7 @@ type CatalogItem = {
   whyKey: string;
   whyRequiredKey?: string;
   searchQuery: string;
+  asin: string | null;
   category: string;
   image: string;
 };
@@ -47,7 +49,8 @@ function item(id: string, searchQuery: string, whyRequired = false): CatalogItem
     descriptionKey: `products.items.${key}.description`,
     whyKey: `products.items.${key}.why`,
     whyRequiredKey: whyRequired ? `products.items.${key}.whyRequired` : undefined,
-    searchQuery,
+    searchQuery: approvedSearchQuery(id, searchQuery),
+    asin: approvedAsin(id),
     category: id,
     image: `/images/equipment/${id}.svg`,
   };
@@ -139,17 +142,22 @@ export function getAffiliateRecommendations(
   return ordered.map(({ id, relevance }) => {
     const product = PRODUCT_CATALOG[id];
     const whyKey = relevance === 'required' && product.whyRequiredKey ? product.whyRequiredKey : product.whyKey;
+    const link = resolveAffiliateLink(
+      { id, searchQuery: product.searchQuery, asin: product.asin },
+      affiliateTag ?? null
+    );
     return {
       id,
       titleKey: product.titleKey,
       descriptionKey: product.descriptionKey,
       whyKey,
-      searchQuery: product.searchQuery,
+      searchQuery: link.searchQuery,
       category: product.category,
       image: product.image,
       relevance,
-      affiliateUrl: buildAmazonSearchUrl(product.searchQuery, affiliateTag),
-      linkType: 'search' as const,
+      affiliateUrl: link.href,
+      asin: link.asin,
+      linkType: link.linkType,
     };
   });
 }
